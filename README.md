@@ -7,6 +7,7 @@ Companion repository for my SQL Server article series on [dev.to](https://dev.to
 | # | Article | Folder |
 |---|---|---|
 | 01 | Getting Started with SQL Server Management Studio (SSMS): A Practical Guide for Developers | [`articles/01-getting-started-with-ssms`](articles/01-getting-started-with-ssms) |
+| 02 | Reading Execution Plans in SSMS: 3 Before-and-After Fixes | [`articles/02-reading-execution-plans`](articles/02-reading-execution-plans) |
 
 ## Repository structure
 
@@ -16,9 +17,13 @@ Companion repository for my SQL Server article series on [dev.to](https://dev.to
 ├── database/
 │   └── TEST_DB_setup.sql          # sample database used in every article
 └── articles/
-    └── 01-getting-started-with-ssms/
+    ├── 01-getting-started-with-ssms/
+    │   ├── README.md
+    │   └── images/                # screenshots used in the article
+    └── 02-reading-execution-plans/
         ├── README.md
-        └── images/                # screenshots used in the article
+        ├── images/
+        └── scripts/               # extra SQL used only by this article
 ```
 
 ## Sample database: TEST_DB
