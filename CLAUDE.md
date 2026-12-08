@@ -50,5 +50,25 @@ The author is a system analyst. Talk to him in Indonesian; write articles, code 
   (Ctrl+M during performance testing), the real CAST/date issue, plus two general
   lines Claude wrote at the author's request (intro "three patterns", case 3
   "rewrite as a range") - author to confirm they fit his work.
+- Article 03 (reading JOINs in execution plans): script ready in
+  `articles/03-reading-joins-in-execution-plans/scripts/01-demo-queries.sql`.
+  Uses article 02 data. Story: FK TR_ORDER_ITEM.ORDER_ID has no index.
+  Before (no index): 1A one customer, 2A cancelled orders. Fix: index on ORDER_ID.
+  After: 1B (expect Nested Loops + Seek), 2B (expect Merge Join).
+  Screenshots done, unredacted in `articles/03-.../raw/`. Author's results:
+  - 1A (customer 42): Hash Match; TR_ORDER Index Seek 47 rows (2 reads);
+    TR_ORDER_ITEM Clustered Index Scan 40021 rows, 171 reads; Workfile/Worktable
+    lines; Missing Index Impact 98.0876; 84 of 94 est. rows.
+  - 2A (CANCELLED): Hash Match; both Clustered Index Scans; TR_ORDER 1001 rows,
+    91 reads; TR_ORDER_ITEM 171 reads; Missing Index Impact 15.5361; 2002 rows.
+  - 1B: Nested Loops + Index Seek on items; items Scan count 47, 116 reads
+    (one seek per order); orders 2 reads; no Worktable.
+  - 2B: Merge Join; items nonclustered Index Scan 156 reads; orders 91 reads;
+    no Worktable; Missing Index Impact 21.4032 (on TR_ORDER).
+  Gains are modest (171->116, 171->156): article focus is the join choice.
+  Done: images 01-06, `article.md` (draft, published: false), `README.md`,
+  root README row. Experience line written by Claude at the author's request:
+  "foreign keys without an index are one of the first things I check".
+  Next: author reviews articles 02 and 03, then commit + push, then publish.
   Next: author reviews the draft, then commit + push (images must be on GitHub
   before the raw URLs work), then publish on dev.to.
