@@ -4,7 +4,7 @@ published: false
 tags: sqlserver, sql, database, performance
 ---
 
-In the [previous article](https://dev.to/alfat_dev) I mentioned that **Ctrl+M** is my first step whenever a query is slow during performance testing. This article shows what I look at after pressing it.
+In the [previous article](https://dev.to/alfat_dev/getting-started-with-sql-server-management-studio-ssms-a-practical-guide-for-developers-16f6) I mentioned that **Ctrl+M** is my first step whenever a query is slow during performance testing. This article shows what I look at after pressing it.
 
 As a system analyst, I review a lot of queries written for reports and screens. Most of the slow ones come down to the same three patterns: a missing index, an index that doesn't cover all the columns, or a function wrapped around a date column. Those are the three cases below.
 

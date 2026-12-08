@@ -10,7 +10,7 @@ The missing index is a common one: **SQL Server does not create an index for a f
 
 ## Setup
 
-This article uses the data from [the previous article](https://dev.to/alfat_dev) (about 20,000 orders and 40,000 order items). If you don't have it yet, run [01-generate-data.sql](https://github.com/muhammadalfat/SSMS/blob/main/articles/02-reading-execution-plans/scripts/01-generate-data.sql) on TEST_DB.
+This article uses the data from [the previous article](https://dev.to/alfat_dev/reading-execution-plans-in-ssms-3-before-and-after-fixes-5eg0) (about 20,000 orders and 40,000 order items). If you don't have it yet, run [01-generate-data.sql](https://github.com/muhammadalfat/SSMS/blob/main/articles/02-reading-execution-plans/scripts/01-generate-data.sql) on TEST_DB.
 
 Script for this article: [01-demo-queries.sql](https://github.com/muhammadalfat/SSMS/blob/main/articles/03-reading-joins-in-execution-plans/scripts/01-demo-queries.sql)
 
