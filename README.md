@@ -9,6 +9,7 @@ Companion repository for my SQL Server article series on [dev.to](https://dev.to
 | 01 | Getting Started with SQL Server Management Studio (SSMS): A Practical Guide for Developers | [`articles/01-getting-started-with-ssms`](articles/01-getting-started-with-ssms) |
 | 02 | Reading Execution Plans in SSMS: 3 Before-and-After Fixes | [`articles/02-reading-execution-plans`](articles/02-reading-execution-plans) |
 | 03 | Reading JOINs in SSMS Execution Plans: Nested Loops, Hash Match, and Merge Join | [`articles/03-reading-joins-in-execution-plans`](articles/03-reading-joins-in-execution-plans) |
+| 04 | 2 Database Mistakes in AI-Generated Code, Measured in SSMS | [`articles/04-database-mistakes-in-ai-generated-code`](articles/04-database-mistakes-in-ai-generated-code) |
 
 ## Repository structure
 
@@ -25,7 +26,11 @@ Companion repository for my SQL Server article series on [dev.to](https://dev.to
     │   ├── README.md
     │   ├── images/
     │   └── scripts/               # extra SQL used only by this article
-    └── 03-reading-joins-in-execution-plans/
+    ├── 03-reading-joins-in-execution-plans/
+    │   ├── README.md
+    │   ├── images/
+    │   └── scripts/
+    └── 04-database-mistakes-in-ai-generated-code/
         ├── README.md
         ├── images/
         └── scripts/

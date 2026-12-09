@@ -69,6 +69,36 @@ The author is a system analyst. Talk to him in Indonesian; write articles, code 
   Done: images 01-06, `article.md` (draft, published: false), `README.md`,
   root README row. Experience line written by Claude at the author's request:
   "foreign keys without an index are one of the first things I check".
-  Next: author reviews articles 02 and 03, then commit + push, then publish.
-  Next: author reviews the draft, then commit + push (images must be on GitHub
-  before the raw URLs work), then publish on dev.to.
+- Articles 02 and 03: committed and pushed (images live on GitHub).
+  Next: author saves them as drafts on dev.to and publishes. After 01/02 have
+  fixed URLs, replace the "previous article" links (now the profile URL).
+- Article 04 (database mistakes in AI-generated code): script ready in
+  `articles/04-database-mistakes-in-ai-generated-code/scripts/01-demo-queries.sql`.
+  Uses article 02 data; drops the demo indexes from 02/03 first.
+  Decision (author): keep the FK index on TR_ORDER_ITEM.ORDER_ID dropped, so
+  A1 = N+1 + unindexed FK (worst case). The article must say the big read
+  count comes from both together, and that ELAPSED_MS has no network time.
+  Case A results (raw/ A1-summary, A2-summary):
+  - A1 N+1: 48 queries, 84 item rows, 8274 logical reads, 1408 ms.
+  - A2 JOIN: 1 query, 84 item rows, 370 logical reads, 29 ms.
+  - Client Statistics for A1: 99 SELECT statements but 1 server roundtrip
+    (the loop runs server-side; a real app would make 48 roundtrips).
+  Client Statistics trials were already polluted before case B (trial 1 was
+  an earlier SELECT * with 20015 rows); author should reset them first.
+  Case B Messages OK: B1 SELECT * 20015 rows, 91 reads; B2 37 rows, 2 reads.
+  Client Statistics (redone in a new window, raw/B-client-stats.png):
+  - B1: 20015 rows, 132 TDS packets, 538,205 bytes received.
+  - B2: 37 rows, 1 TDS packet, 1,295 bytes received (~415x less).
+  Done: images 01-06, `article.md` (draft, published: false), `README.md`,
+  root README row. Experience lines written by Claude at the author's request
+  (intro "two patterns are the first things I look for" when reviewing
+  AI-assisted code) - author to confirm; matters because it supports Fiverr.
+  Next: author reviews, commit + push, save as dev.to draft.
+  Case A: N+1 loop vs one JOIN for customer 42 (summary row: queries sent,
+  item rows, logical reads via sys.dm_exec_requests, elapsed ms).
+  Case B: SELECT * whole TR_ORDER vs filtered query + index, compared with
+  SSMS Client Statistics (Shift+Alt+S) and STATISTICS IO.
+  Next: author runs it and sends screenshots (A1, A2 summaries; B Client
+  Statistics; B1/B2 Messages). Ask the author for one real experience line
+  (e.g. N+1 or AI-written SQL he has seen at work). Supports a planned
+  second Fiverr gig: fixing slow database queries in AI-built apps.
